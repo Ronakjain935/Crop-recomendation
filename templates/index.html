@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crop Recommendation</title>
+ <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+  <div class="container">
+    <h1>Crop Recommendation</h1>
+    <form method="post" action="/predict">
+      <div class="row"><label for="N">N (Nitrogen)</label><input type="number" name="N" id="N" step="any" required></div>
+      <div class="row"><label for="P">P (Phosphorus)</label><input type="number" name="P" id="P" step="any" required></div>
+      <div class="row"><label for="K">K (Potassium)</label><input type="number" name="K" id="K" step="any" required></div>
+      <div class="row"><label for="temperature">Temperature (°C)</label><input type="number" name="temperature" id="temperature" step="any" required></div>
+      <div class="row"><label for="humidity">Humidity (%)</label><input type="number" name="humidity" id="humidity" step="any" required></div>
+      <div class="row"><label for="ph">pH</label><input type="number" name="ph" id="ph" step="any" required></div>
+      <div class="row"><label for="rainfall">Rainfall (mm)</label><input type="number" name="rainfall" id="rainfall" step="any" required></div>
+      <div class="row"><button type="submit">Predict Crop</button></div>
+    </form>
+
+    {% if result %}
+    <div class="result">
+      <p>{{ result }}</p>
+    </div>
+    {% endif %}
+
+    <footer>
+      <small>Ensure your model and scalers are placed correctly next to <code>app.py</code>.</small>
+    </footer>
+  </div>
+</body>
+</html>
