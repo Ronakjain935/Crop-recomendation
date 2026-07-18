@@ -1,15 +1,22 @@
-from flask import Flask,request,render_template
+import os
+from pathlib import Path
+
+from flask import Flask, request, render_template
 import numpy as np
 import pandas
 import sklearn
 import pickle
 
-model = pickle.load(open('model11.pkl','rb'))
-sc = pickle.load(open('standscaler1.pkl','rb'))
-mx = pickle.load(open('minmaxscaler1.pkl','rb'))
+BASE_DIR = Path(__file__).resolve().parent
 
+with (BASE_DIR / 'model11.pkl').open('rb') as model_file:
+    model = pickle.load(model_file)
+with (BASE_DIR / 'standscaler1.pkl').open('rb') as scaler_file:
+    sc = pickle.load(scaler_file)
+with (BASE_DIR / 'minmaxscaler1.pkl').open('rb') as minmax_file:
+    mx = pickle.load(minmax_file)
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=str(BASE_DIR / 'templates'), static_folder=str(BASE_DIR / 'static'))
 
 @app.route('/')
 def index():
@@ -46,4 +53,4 @@ def predict():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=False)
